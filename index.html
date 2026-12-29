@@ -264,7 +264,7 @@ input,select{-webkit-user-select:text;user-select:text}
   <div id="sum"></div>
   <div id="ask"></div>
   <div id="list"></div>
-  <p class="note">O desconto do dia é feito na primeira vez que o app é aberto naquele dia.</p>
+  <p class="note">Remédio novo já desconta o dia no cadastro. Depois, o desconto é feito na primeira vez que o app é aberto em cada dia.</p>
 </main>
 <section class="page" id="pgList" hidden aria-label="Lista para o médico">
   <div class="pbar"><button class="btn s g" data-close><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Voltar</button><b>Lista para o médico</b></div>
@@ -460,7 +460,7 @@ $('#add').onclick=()=>openForm();$('#fx').onclick=()=>$('#dForm').close();
 $('#f').onsubmit=e=>{const bs=+$('#bs').value,p=+$('#bx').value*bs+ +$('#ls').value;
   const o={name:$('#n').value.trim(),mg:$('#mg').value.trim(),perDay:+$('#pd').value,perDose:+$('#dose').value,boxSize:bs,shape:shape,color:color,ca:$('#ca').value,cb:$('#cb').value,alert:+$('#al').value||0};
   if(editId){const m=S.meds.find(x=>x.id==editId);Object.assign(m,o,{pills:p,full:Math.max(m.full,p),last:dn(),notified:0})}
-  else{const id=Date.now();anim=new Set([id]);S.meds.push({log:null,...o,id,pills:p,full:p,last:dn(),notified:0})}
+  else{const id=Date.now();anim=new Set([id]);const n=Math.min(daily(o),p);S.meds.push({...o,id,pills:p-n,full:p,last:dn(),notified:0,log:{day:dn(),n,h:agora()}})}
   render();notify()};
 function cfgState(){const n='Notification'in window?Notification.permission:'off';
   $('#ns').textContent=n=='granted'?'Notificações ativadas. Eu aviso ao abrir o app e, quando o Chrome permitir, também em segundo plano.':n=='denied'?'Bloqueadas. Libere nas configurações do site no Chrome.':n=='off'?'Seu navegador não suporta notificações.':'Ainda não ativadas.';
